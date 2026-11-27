@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Intelligence Explosion</title>
+<meta name="description" content="A 16-slide deck on the future of AI and the intelligence explosion.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>body { font-family: 'Inter', Arial, sans-serif; color: #F4EFE6; }
+
+section { padding: 128px; background: #07060B; color: #F4EFE6; }
+section.deep { background: #120E1C; }
+section.ember { background: #FF6A2B; color: #160A04; }
+section.footed { padding: 128px 128px 160px; }
+
+h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 176px; line-height: 0.98; letter-spacing: -3px; }
+h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 88px; line-height: 1.05; letter-spacing: -1px; }
+h3 { font-family: 'Inter', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.2; }
+
+.eyebrow { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; letter-spacing: 6px; color: #FF6A2B; margin-bottom: 32px; }
+section.ember .eyebrow { color: #160A04; }
+.lede { font-size: 36px; line-height: 1.45; color: #B9B2C4; }
+.text { font-size: 30px; line-height: 1.45; color: #B9B2C4; }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; line-height: 1.4; color: #8C8499; }
+.hot { color: #FF6A2B; }
+.statement { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 120px; line-height: 1.04; letter-spacing: -2px; }
+.quote { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1.22; color: #F4EFE6; }
+section.ember .quote { color: #160A04; }
+section.ember .text { color: #3A1606; }
+.num { font-family: 'Instrument Serif', Georgia, serif; font-size: 168px; line-height: 1; color: #FF6A2B; }
+.giant { font-family: 'Instrument Serif', Georgia, serif; font-size: 320px; line-height: 0.9; letter-spacing: -6px; color: #FF6A2B; }
+
+.bg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+.src { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #8C8499; }
+
+.stack { display: flex; flex-direction: column; justify-content: space-between; height: 824px; }
+.split { display: flex; gap: 84px; align-items: center; }
+.row { display: flex; gap: 28px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.col { display: flex; flex-direction: column; }
+
+.card { background: #171224; border: 1px solid #2E2646; border-radius: 20px; padding: 36px; }
+.card .ctext { font-size: 28px; line-height: 1.4; color: #B9B2C4; margin-top: 14px; }
+.card .clabel { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; color: #FF6A2B; margin-bottom: 18px; }
+
+/* zoom rows (sliver, economy) */
+.zrow { display: flex; align-items: center; gap: 40px; }
+.zlabel { width: 520px; font-size: 30px; color: #F4EFE6; }
+.zbar { display: flex; flex: 1; height: 48px; background: #1D1730; border-radius: 6px; overflow: hidden; }
+.zrest { flex: 1; }
+.zhot { background: #FF6A2B; }
+.ebar { height: 48px; background: #FF6A2B; border-radius: 6px; }
+
+/* comparison table */
+.cmp { width: 1664px; font-size: 30px; color: #B9B2C4; }
+.cmp .machine { color: #FF6A2B; }
+.cmp .rowname { color: #F4EFE6; }
+.cmp .head { background: #171224; }
+
+/* motion: the plain rule is the finished look */
+@keyframes rise { from { opacity: 0; transform: translateY(36px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.rise { animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 110ms); }
+.fade { animation: fadein 1.2s ease both; animation-delay: calc(var(--i) * 300ms); }
+
+.fragment { opacity: 0.14; transition: opacity 0.5s ease; }
+.fragment.visible { opacity: 1; }
+
+*{margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;display:none}
+section.on{display:block;animation:fadein .5s ease both}
+section aside{display:none}
+section svg{display:block}
+table{border-collapse:collapse}
+th,td{padding:.42em .6em;text-align:left;border-bottom:1px solid #2E2646}
+th{font-weight:600;color:#F4EFE6}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:#FF6A2B;transition:width .3s;z-index:5}
+#n{position:fixed;right:14px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#8C8499;z-index:5}
+#hint{position:fixed;left:14px;bottom:12px;font:14px 'JetBrains Mono',monospace;color:#8C8499;z-index:5;transition:opacity 1s}
+</style></head><body>
+<div id="stage">
+<section id="cover" data-transition="fade">
+<svg class="bg" aria-label="A curve that runs flat for a long time, then turns straight up" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="cvg" cx="0.86" cy="0.5" r="0.62"><stop offset="0" stop-color="#FF6A2B" stop-opacity="0.42"/><stop offset="0.45" stop-color="#5B1E6E" stop-opacity="0.22"/><stop offset="1" stop-color="#07060B" stop-opacity="0"/></radialGradient>
+<linearGradient id="cvl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B1E6E"/><stop offset="0.7" stop-color="#FF6A2B"/><stop offset="1" stop-color="#FFE9C9"/></linearGradient>
+<pattern id="cvs" width="480" height="360" patternUnits="userSpaceOnUse"><circle cx="40" cy="52" r="1.6" fill="#F4EFE6" opacity="0.7"/><circle cx="170" cy="210" r="1.1" fill="#F4EFE6" opacity="0.5"/><circle cx="262" cy="88" r="2" fill="#F4EFE6" opacity="0.35"/><circle cx="350" cy="300" r="1.3" fill="#F4EFE6" opacity="0.6"/><circle cx="430" cy="150" r="1" fill="#F4EFE6" opacity="0.5"/><circle cx="96" cy="320" r="1.2" fill="#FFB38F" opacity="0.6"/><circle cx="300" cy="190" r="0.9" fill="#F4EFE6" opacity="0.45"/><circle cx="210" cy="20" r="1.2" fill="#F4EFE6" opacity="0.4"/></pattern>
+<filter id="cvb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="#07060B"/>
+<rect width="1920" height="1080" fill="url(#cvs)"/>
+<rect width="1920" height="1080" fill="url(#cvg)"/>
+<g stroke="#F4EFE6" stroke-opacity="0.06" stroke-width="1"><path d="M0 270H1920M0 540H1920M0 810H1920M480 0V1080M960 0V1080M1440 0V1080"/></g>
+<path d="M-20 1012 C 800 1009, 1380 1000, 1540 770 C 1640 625, 1690 300, 1715 -30" fill="none" stroke="#FF6A2B" stroke-width="22" stroke-opacity="0.7" filter="url(#cvb)"/>
+<path d="M-20 1012 C 800 1009, 1380 1000, 1540 770 C 1640 625, 1690 300, 1715 -30" fill="none" stroke="url(#cvl)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2800" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="2800" to="0" dur="2.6s" begin="0s"/></path>
+</svg>
+<div class="stack">
+<p class="eyebrow rise" style="--i:0">THE FUTURE OF AI</p>
+<div>
+<h1 class="rise" style="--i:1">The Intelligence<br>Explosion</h1>
+<p class="lede rise" style="--i:3; margin-top:40px; width:1100px">What happens when the thing that invents<br>starts inventing itself.</p>
+</div>
+</div>
+<aside>Open on the curve. Flat for almost all of history, then vertical. This talk is about the vertical part, and the argument that we are entering it now.</aside>
+</section>
+<section id="premise" class="deep" data-transition="fade">
+<svg class="bg" aria-label="Concentric rings spreading from one bright point" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><radialGradient id="prg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF6A2B" stop-opacity="0.5"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient></defs>
+<rect width="1920" height="1080" fill="#120E1C"/>
+<circle cx="1640" cy="860" r="420" fill="url(#prg)"/>
+<g fill="none" stroke="#FF6A2B"><circle cx="1640" cy="860" r="90" stroke-opacity="0.7" stroke-width="2"/><circle cx="1640" cy="860" r="210" stroke-opacity="0.45" stroke-width="2"/><circle cx="1640" cy="860" r="360" stroke-opacity="0.28" stroke-width="2"/><circle cx="1640" cy="860" r="540" stroke-opacity="0.16" stroke-width="2"/><circle cx="1640" cy="860" r="760" stroke-opacity="0.09" stroke-width="2"/></g>
+<circle cx="1640" cy="860" r="10" fill="#FFE9C9"/>
+</svg>
+<p class="eyebrow rise" style="--i:0">01 / THE PREMISE</p>
+<p class="statement rise" style="--i:1; width:1500px">Everything we call civilization was made by <span class="hot">intelligence.</span></p>
+<p class="lede rise" style="--i:3; margin-top:56px; width:1000px">Medicine, cities, law, rockets, music: one cause behind all of it. We are now learning to manufacture the cause.</p>
+<aside>The whole argument rests on this. If intelligence is the input to every other kind of progress, then making intelligence cheap and abundant changes the rate of everything at once.</aside>
+</section>
+<section id="sliver" class="footed" data-transition="push">
+<p class="eyebrow rise" style="--i:0">02 / DEEP TIME</p>
+<h2 class="rise" style="--i:1">The interesting part is the last sliver</h2>
+<div class="col" style="gap:34px; margin-top:64px">
+<div class="zrow rise" style="--i:2"><p class="zlabel">300,000 years of Homo sapiens</p><div class="zbar"><div class="zrest"></div><div class="zhot" style="width:44px"></div></div></div>
+<div class="zrow rise" style="--i:3"><p class="zlabel">12,000 years of farming</p><div class="zbar"><div class="zrest"></div><div class="zhot" style="width:23px"></div></div></div>
+<div class="zrow rise" style="--i:4"><p class="zlabel">250 years of industry</p><div class="zbar"><div class="zrest"></div><div class="zhot" style="width:353px"></div></div></div>
+<div class="zrow rise" style="--i:5"><p class="zlabel">80 years of digital computers</p><div class="zbar"><div class="zrest"></div><div class="zhot" style="width:193px"></div></div></div>
+<div class="zrow rise" style="--i:6"><p class="zlabel">14 years of deep learning</p><div class="zbar"><div class="zrest"></div><div class="zhot" style="width:315px"></div></div></div>
+</div>
+<p class="text rise" style="--i:7; margin-top:44px">Each orange end is the whole row below it, magnified. The last one is the time since ChatGPT.</p>
+<p class="src">Durations rounded. Deep learning counted from 2012, computers from 1945.</p>
+<aside>Read it top to bottom. Every era fits inside the tail end of the one before, and each is shorter. The pattern is acceleration, and it has been running for a very long time.</aside>
+</section>
+<section id="good" class="deep footed" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">03 / THE IDEA, 1965</p>
+<p class="giant rise" style="--i:1; font-size:240px; height:130px">“</p>
+<p class="quote rise" style="--i:2; width:1560px">Since the design of machines is one of these intellectual activities, an ultraintelligent machine could design even better machines; there would then unquestionably be an <span class="hot">‘intelligence explosion,’</span> and the intelligence of man would be left far behind.</p>
+<p class="lede rise" style="--i:4; margin-top:56px">I. J. Good, statistician and wartime codebreaker at Bletchley Park</p>
+<p class="src">Good, “Speculations Concerning the First Ultraintelligent Machine,” Advances in Computers, 1965.</p>
+<aside>The argument is sixty years old and has one step. If machines can do what machine designers do, the designers improve themselves. Everything since has been waiting for the premise to come true.</aside>
+</section>
+<section id="loop" data-transition="fade">
+<div class="split">
+<div style="width:720px">
+<p class="eyebrow rise" style="--i:0">04 / THE MECHANISM</p>
+<h2 class="rise" style="--i:1">The loop that closes on itself</h2>
+<p class="lede rise" style="--i:2; margin-top:40px">Every earlier technology needed people to improve it. This one can do the improving.</p>
+<p class="text rise" style="--i:3; margin-top:32px">Once AI does the work of AI researchers, progress stops waiting for the number of human experts to grow.</p>
+</div>
+<div class="fade" style="--i:1; position:relative; width:860px; height:680px">
+<svg aria-label="Three points on a ring, with two bright dots circling through them" width="860" height="680" viewBox="0 0 860 680" style="position:absolute; left:0; top:0; width:860px; height:680px">
+<defs><radialGradient id="lpg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FF6A2B" stop-opacity="0.35"/><stop offset="1" stop-color="#FF6A2B" stop-opacity="0"/></radialGradient><filter id="lpb" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="8"/></filter></defs>
+<circle cx="430" cy="400" r="250" fill="url(#lpg)"/>
+<circle cx="430" cy="400" r="260" fill="none" stroke="#2E2646" stroke-width="3"/>
+<circle cx="430" cy="400" r="260" fill="none" stroke="#FF6A2B" stroke-width="3" stroke-dasharray="6 22" stroke-opacity="0.8"/>
+<g fill="#07060B" stroke="#FF6A2B" stroke-width="4"><circle cx="430" cy="140" r="16"/><circle cx="655" cy="530" r="16"/><circle cx="205" cy="530" r="16"/></g>
+<circle cx="430" cy="140" r="16" fill="#FF6A2B" filter="url(#lpb)"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M0 0 a260 260 0 1 1 0 520 a260 260 0 1 1 0 -520"/></circle>
+<circle cx="430" cy="140" r="9" fill="#FFE9C9"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M0 0 a260 260 0 1 1 0 520 a260 260 0 1 1 0 -520"/></circle>
+<circle cx="430" cy="660" r="9" fill="#FFE9C9"><animateMotion dur="5s" begin="0s" repeatCount="indefinite" path="M0 0 a260 260 0 1 1 0 -520 a260 260 0 1 1 0 520"/></circle>
+</svg>
+<p style="position:absolute; left:180px; top:52px; width:500px; text-align:center; font-size:30px; font-weight:600">AI does AI research</p>
+<p style="position:absolute; left:660px; top:562px; width:200px; font-size:30px; font-weight:600">Better AI</p>
+<p style="position:absolute; left:0px; top:562px; width:200px; text-align:right; font-size:30px; font-weight:600">More of it, faster</p>
+<p style="position:absolute; left:270px; top:346px; width:320px; text-align:center; font-family:'Instrument Serif', Georgia, serif; font-size:44px; line-height:1.15; color:#FFE9C9"><i>each lap shorter than the last</i></p>
+</div>
+</div>
+<aside>This is the engine. Better AI makes better researchers, which make better AI. With humans in the loop the cycle takes years. Without them, the limit is compute.</aside>
+</section>
+<section id="curves" class="deep footed" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">05 / THE FUEL</p>
+<h2 class="rise" style="--i:1">Three trends already feeding the loop</h2>
+<div class="grid3" style="margin-top:64px">
+<div class="card rise" style="--i:2"><p class="clabel">COMPUTE</p><p class="num">4–5×</p><p class="ctext">Growth each year in the compute used to train frontier models.</p></div>
+<div class="card rise" style="--i:3"><p class="clabel">ALGORITHMS</p><p class="num">8 mo</p><p class="ctext">Time for the compute needed to reach a fixed level of performance to halve.</p></div>
+<div class="card rise" style="--i:4"><p class="clabel">AUTONOMY</p><p class="num">7 mo</p><p class="ctext">Doubling time of the length of tasks AI agents can finish alone, 2019 to 2025.</p></div>
+</div>
+<p class="src">Trend estimates, rounded: Epoch AI (compute; algorithmic progress in language models) and METR, 2025 (task length).</p>
+<aside>Three separate exponentials, multiplied together. More chips, better use of each chip, and longer stretches of work without a person checking. None of them needs a breakthrough to continue.</aside>
+</section>
+<section id="horizon" class="footed" data-transition="push">
+<div class="split">
+<div style="width:540px">
+<p class="eyebrow rise" style="--i:0">06 / AUTONOMY</p>
+<h2 class="rise" style="--i:1">From seconds to months</h2>
+<p class="lede rise" style="--i:2; margin-top:40px">How long a task can an AI finish on its own?</p>
+<p class="text rise" style="--i:3; margin-top:28px">The answer keeps doubling. A straight line on this scale is an explosion on an ordinary one.</p>
+</div>
+<div class="fade" style="--i:1; position:relative; width:1040px; height:640px">
+<svg aria-label="A straight rising line on a scale that runs from seconds up to months" width="1040" height="640" viewBox="0 0 1040 640" style="position:absolute; left:0; top:0; width:1040px; height:640px">
+<defs><linearGradient id="hzl" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B1E6E"/><stop offset="0.6" stop-color="#FF6A2B"/><stop offset="1" stop-color="#FFE9C9"/></linearGradient><filter id="hzb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="12"/></filter></defs>
+<g stroke="#2E2646" stroke-width="2"><path d="M200 60H1030M200 150H1030M200 240H1030M200 330H1030M200 420H1030M200 510H1030"/></g>
+<path d="M200 40V560H1030" fill="none" stroke="#8C8499" stroke-width="2"/>
+<path d="M220 525 L1010 55" fill="none" stroke="#FF6A2B" stroke-width="18" stroke-opacity="0.6" filter="url(#hzb)"/>
+<path d="M220 525 L1010 55" fill="none" stroke="url(#hzl)" stroke-width="6" stroke-linecap="round" stroke-dasharray="930" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="930" to="0" dur="2s" begin="0s"/></path>
+<g fill="#07060B" stroke="#FFE9C9" stroke-width="4"><circle cx="220" cy="525" r="9"/><circle cx="378" cy="431" r="9"/><circle cx="536" cy="337" r="9"/><circle cx="694" cy="243" r="9"/><circle cx="852" cy="149" r="9"/></g>
+<circle cx="1010" cy="55" r="13" fill="#FFE9C9"/>
+</svg>
+<p class="mono" style="position:absolute; left:0; top:42px; width:176px; text-align:right">months</p>
+<p class="mono" style="position:absolute; left:0; top:132px; width:176px; text-align:right">weeks</p>
+<p class="mono" style="position:absolute; left:0; top:222px; width:176px; text-align:right">days</p>
+<p class="mono" style="position:absolute; left:0; top:312px; width:176px; text-align:right">hours</p>
+<p class="mono" style="position:absolute; left:0; top:402px; width:176px; text-align:right">minutes</p>
+<p class="mono" style="position:absolute; left:0; top:492px; width:176px; text-align:right">seconds</p>
+<p class="mono" style="position:absolute; left:200px; top:580px; width:300px">earlier models</p>
+<p class="mono" style="position:absolute; left:730px; top:580px; width:300px; text-align:right">where this leads</p>
+</div>
+</div>
+<p class="src">Illustrative shape of the trend METR reports. Not plotted data.</p>
+<aside>Be clear this is the shape, not the data points. The measured trend covers the lower part of the line. The upper part is what you get if the doubling holds: agents that carry a months-long project end to end.</aside>
+</section>
+<section id="alphago" class="deep footed" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">07 / A PREVIEW</p>
+<h2 class="rise" style="--i:1">Human level is a station the train passes through</h2>
+<div class="split" style="margin-top:48px">
+<div style="width:760px">
+<p class="giant rise" style="--i:2">3 days</p>
+<p class="lede rise" style="--i:3; margin-top:32px">AlphaGo Zero began with random moves and no human games. Three days later it beat the program that had defeated Lee Sedol, 100 games to 0.</p>
+</div>
+<div class="fade" style="--i:1; position:relative; width:820px; height:470px">
+<svg aria-label="A skill curve rising from nothing, crossing the level of the best human and continuing upward" width="820" height="470" viewBox="0 0 820 470" style="position:absolute; left:0; top:0; width:820px; height:470px">
+<defs><filter id="agb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+<path d="M20 250H800" stroke="#F4EFE6" stroke-width="3" stroke-dasharray="12 12" stroke-opacity="0.7"/>
+<path d="M20 450 C 220 440, 330 330, 430 250 C 540 160, 640 60, 800 20" fill="none" stroke="#FF6A2B" stroke-width="16" stroke-opacity="0.6" filter="url(#agb)"/>
+<path d="M20 450 C 220 440, 330 330, 430 250 C 540 160, 640 60, 800 20" fill="none" stroke="#FF6A2B" stroke-width="6" stroke-linecap="round" stroke-dasharray="1000" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1000" to="0" dur="2s" begin="0s"/></path>
+<circle cx="430" cy="250" r="12" fill="#120E1C" stroke="#FFE9C9" stroke-width="4"/>
+</svg>
+<p class="mono" style="position:absolute; left:20px; top:200px; width:360px; color:#F4EFE6">best human player</p>
+<p class="mono" style="position:absolute; left:20px; top:352px; width:220px">random play</p>
+<p class="mono" style="position:absolute; left:300px; top:16px; width:260px; text-align:right; color:#FF6A2B">still climbing</p>
+</div>
+</div>
+<p class="src">Silver et al., “Mastering the game of Go without human knowledge,” Nature, 2017.</p>
+<aside>Go is a narrow domain, but it is the cleanest example we have. The system did not slow down as it approached the best human. Nothing about that level was special to it.</aside>
+</section>
+<section id="ceiling" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">08 / NO CEILING</p>
+<h2 class="rise" style="--i:1">The brain was shaped by limits machines lack</h2>
+<table class="cmp rise" style="--i:2; margin-top:56px">
+<tr class="head"><th style="width:22%; text-align:left"></th><th style="width:39%; text-align:left">Human brain</th><th style="width:39%; text-align:left">Machine mind</th></tr>
+<tr><td class="rowname">Size</td><td>Has to fit inside a skull</td><td class="machine">Grows with the data center</td></tr>
+<tr><td class="rowname">Power</td><td>About 20 watts</td><td class="machine">Whatever the grid can supply</td></tr>
+<tr><td class="rowname">Signals</td><td>About 100 metres a second</td><td class="machine">Close to the speed of light</td></tr>
+<tr><td class="rowname">Copies</td><td>None</td><td class="machine">As many as there are chips</td></tr>
+<tr><td class="rowname">Expertise</td><td>Twenty years per person</td><td class="machine">Learned once, shared by all</td></tr>
+<tr><td class="rowname">Hours</td><td>Needs sleep</td><td class="machine">Runs around the clock</td></tr>
+</table>
+<p class="text rise" style="--i:4; margin-top:40px">Evolution found one design that fits through a birth canal on 20 watts. Engineering has no such budget.</p>
+<aside>Each row is a constraint that set human intelligence where it is, and none of them applies to hardware. That is the reason to expect machines to pass us rather than level off beside us.</aside>
+</section>
+<section id="geniuses" class="deep footed" data-transition="push">
+<div class="bg fade" style="--i:3"><svg aria-label="A wide field of faint dots" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><pattern id="gd3" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="4" fill="#FF6A2B"/></pattern><linearGradient id="gf3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="0.35" stop-color="#fff" stop-opacity="1"/></linearGradient><mask id="gm3"><rect x="900" y="0" width="1020" height="1080" fill="url(#gf3)"/></mask></defs><rect x="900" y="0" width="1020" height="1080" fill="url(#gd3)" opacity="0.2" mask="url(#gm3)"/></svg></div>
+<div class="bg fade" style="--i:2"><svg aria-label="A medium block of dots" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><pattern id="gd2" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="5" fill="#FF6A2B"/></pattern></defs><rect x="1260" y="288" width="504" height="504" fill="url(#gd2)" opacity="0.5"/></svg></div>
+<div class="bg fade" style="--i:1"><svg aria-label="A small bright cluster of dots" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><pattern id="gd1" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="18" cy="18" r="6" fill="#FFE9C9"/></pattern></defs><rect x="1440" y="468" width="144" height="144" fill="url(#gd1)"/></svg></div>
+<p class="eyebrow rise" style="--i:0">09 / WHAT ARRIVES</p>
+<p class="statement rise" style="--i:1; width:1000px">“A country of geniuses in a datacenter.”</p>
+<p class="lede rise" style="--i:2; margin-top:48px; width:900px">Millions of copies, each thinking faster than a person, none of them sleeping, all of them sharing what any one of them learns.</p>
+<p class="src">Phrase from Dario Amodei, “Machines of Loving Grace,” 2024.</p>
+<aside>Let the dots fill in before speaking. The picture to hold is a population, bigger than any research community that has existed, that appears in a few years and then keeps growing.</aside>
+</section>
+<section id="stages" class="footed" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">10 / THE SEQUENCE</p>
+<h2 class="rise" style="--i:1">Four steps, each one shortening the next</h2>
+<div class="row" style="margin-top:40px; align-items:flex-end">
+<div class="card fragment" style="flex:1; padding:28px"><p class="clabel">STEP 1</p><h3 style="font-size:32px">Superhuman coder</h3><p class="ctext">Writes and ships software better than the best engineers.</p></div>
+<div class="card fragment" style="flex:1; padding:28px; margin-bottom:50px"><p class="clabel">STEP 2</p><h3 style="font-size:32px">Superhuman AI researcher</h3><p class="ctext">Runs the whole AI research cycle with no people in it.</p></div>
+<div class="card fragment" style="flex:1; padding:28px; margin-bottom:100px"><p class="clabel">STEP 3</p><h3 style="font-size:32px">Superintelligent AI researcher</h3><p class="ctext">Finds ideas no human team would have reached.</p></div>
+<div class="card fragment" style="flex:1; padding:28px; margin-bottom:150px; border-color:#FF6A2B"><p class="clabel">STEP 4</p><h3 style="font-size:32px">Artificial superintelligence</h3><p class="ctext">Better than humanity at every kind of thinking.</p></div>
+</div>
+<p class="src">A scenario, not a schedule. Milestone names from AI 2027 (Kokotajlo et al., 2025).</p>
+<aside>Click through one step at a time. The point of the staircase is the spacing: each step is built by the one before it, so the gaps shrink. The first step may take years. The last may take months.</aside>
+</section>
+<section id="century" class="deep" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">11 / WHAT GETS STRANGE</p>
+<h2 class="rise" style="--i:1">A century of science, in about a decade</h2>
+<div class="grid3" style="margin-top:56px">
+<div class="card rise" style="--i:2"><h3>Biology</h3><p class="ctext">Most diseases become engineering problems. Trials, not ideas, set the pace.</p></div>
+<div class="card rise" style="--i:3"><h3>Energy and materials</h3><p class="ctext">Fusion, batteries and superconductors, searched by labs that never close.</p></div>
+<div class="card rise" style="--i:4"><h3>Mathematics</h3><p class="ctext">Open problems fall in batches. Proofs arrive faster than people can read them.</p></div>
+<div class="card rise" style="--i:5"><h3>Robotics</h3><p class="ctext">Minds that design their own bodies, then the factories that build them.</p></div>
+<div class="card rise" style="--i:6"><h3>Software</h3><p class="ctext">Any program that could exist costs about as much as asking for it.</p></div>
+<div class="card rise" style="--i:7"><h3>Science itself</h3><p class="ctext">Discovery stops tracking how many scientists there are.</p></div>
+</div>
+<aside>These are projections, said plainly as projections. The headline follows Amodei’s estimate that powerful AI could compress 50 to 100 years of biological progress into 5 to 10. The cards extend the same logic to other fields.</aside>
+</section>
+<section id="economy" class="footed" data-transition="push">
+<p class="eyebrow rise" style="--i:0">12 / THE ECONOMY</p>
+<h2 class="rise" style="--i:1">How long the world economy takes to double</h2>
+<div class="col" style="gap:40px; margin-top:64px">
+<div class="zrow rise" style="--i:2"><p class="zlabel" style="width:400px">Hunting and gathering</p><div class="ebar" style="width:700px; flex-shrink:0; background:#5B3A78"></div><p class="text" style="white-space:nowrap">about 250,000 years</p></div>
+<div class="zrow rise" style="--i:3"><p class="zlabel" style="width:400px">Farming</p><div class="ebar" style="width:360px; flex-shrink:0; background:#9A4A6A"></div><p class="text" style="white-space:nowrap">about 1,000 years</p></div>
+<div class="zrow rise" style="--i:4"><p class="zlabel" style="width:400px">Industry</p><div class="ebar" style="width:120px; flex-shrink:0; background:#D45A45"></div><p class="text" style="white-space:nowrap">about 20 years</p></div>
+<div class="zrow rise" style="--i:5"><p class="zlabel" style="width:400px; color:#FF6A2B">Machine intelligence</p><div class="ebar" style="width:20px; flex-shrink:0"></div><p class="text" style="color:#FF6A2B; white-space:nowrap">years? months?</p></div>
+</div>
+<p class="text rise" style="--i:6; margin-top:48px">Each new way of producing things cut the doubling time by a factor of ten or more. Bars are not to scale.</p>
+<p class="src">Orders of magnitude after Robin Hanson, “Long-Term Growth as a Sequence of Exponential Modes,” 2000. Industry at roughly 3% growth a year.</p>
+<aside>Growth rates have jumped before, twice, and each jump looked impossible from inside the earlier era. Automating thought itself is at least as large a change as the plough or the steam engine.</aside>
+</section>
+<section id="brakes" class="deep" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">13 / THE BRAKES</p>
+<h2 class="rise" style="--i:1">What could slow it down</h2>
+<div class="row" style="margin-top:56px">
+<div class="card rise" style="--i:2; flex:1"><h3>Chips and power</h3><p class="ctext">Fabs and power plants take years to build, whoever designs them.</p></div>
+<div class="card rise" style="--i:3; flex:1"><h3>The physical world</h3><p class="ctext">Cells divide and concrete cures at their own pace.</p></div>
+<div class="card rise" style="--i:4; flex:1"><h3>People</h3><p class="ctext">Law, trust and adoption move at human speed.</p></div>
+<div class="card rise" style="--i:5; flex:1"><h3>Harder ideas</h3><p class="ctext">Each gain in intelligence may cost more research than the last.</p></div>
+</div>
+<p class="lede rise" style="--i:6; margin-top:56px; width:1400px">These set how fast the explosion goes. None of them puts a ceiling at human level.</p>
+<aside>Take the sceptical case seriously here. All four are real, and they are why the timeline is uncertain. But each is a limit on speed. An explosion that takes fifteen years instead of five is still the largest event in history.</aside>
+</section>
+<section id="condition" class="ember footed" data-transition="fade">
+<p class="eyebrow rise" style="--i:0">14 / THE CONDITION</p>
+<h2 class="rise" style="--i:1">The last invention comes with one condition</h2>
+<p class="quote rise" style="--i:2; margin-top:56px; width:1560px">“Thus the first ultraintelligent machine is the last invention that man need ever make, <b>provided that the machine is docile enough to tell us how to keep it under control.</b>”</p>
+<p class="text rise" style="--i:4; margin-top:48px; width:1300px">Nobody has yet shown how to guarantee that a mind smarter than us wants what we want. That problem has the same deadline as everything else in this deck.</p>
+<p class="src" style="color:#3A1606">I. J. Good, 1965. The sentence that follows the one quoted earlier.</p>
+<aside>Good wrote the caveat in the same breath as the prediction. People remember the first half. Whether the explosion goes well depends on the second half, and work on it is far behind work on capability.</aside>
+</section>
+<section id="close">
+<svg class="bg" aria-label="The opening curve again, with a bright point marked at the bend where it turns upward" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+<radialGradient id="clg" cx="0.8" cy="0.71" r="0.5"><stop offset="0" stop-color="#FF6A2B" stop-opacity="0.5"/><stop offset="0.5" stop-color="#5B1E6E" stop-opacity="0.2"/><stop offset="1" stop-color="#07060B" stop-opacity="0"/></radialGradient>
+<linearGradient id="cll" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B1E6E"/><stop offset="0.7" stop-color="#FF6A2B"/><stop offset="1" stop-color="#FFE9C9"/></linearGradient>
+<pattern id="cls" width="480" height="360" patternUnits="userSpaceOnUse"><circle cx="40" cy="52" r="1.6" fill="#F4EFE6" opacity="0.7"/><circle cx="170" cy="210" r="1.1" fill="#F4EFE6" opacity="0.5"/><circle cx="262" cy="88" r="2" fill="#F4EFE6" opacity="0.35"/><circle cx="350" cy="300" r="1.3" fill="#F4EFE6" opacity="0.6"/><circle cx="430" cy="150" r="1" fill="#F4EFE6" opacity="0.5"/><circle cx="96" cy="320" r="1.2" fill="#FFB38F" opacity="0.6"/><circle cx="300" cy="190" r="0.9" fill="#F4EFE6" opacity="0.45"/><circle cx="210" cy="20" r="1.2" fill="#F4EFE6" opacity="0.4"/></pattern>
+<filter id="clb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="16"/></filter>
+<filter id="clb2" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1920" height="1080" fill="#07060B"/>
+<rect width="1920" height="1080" fill="url(#cls)"/>
+<rect width="1920" height="1080" fill="url(#clg)"/>
+<path d="M-20 1012 C 800 1009, 1380 1000, 1540 770 C 1640 625, 1690 300, 1715 -30" fill="none" stroke="#FF6A2B" stroke-width="22" stroke-opacity="0.7" filter="url(#clb)"/>
+<path d="M-20 1012 C 800 1009, 1380 1000, 1540 770 C 1640 625, 1690 300, 1715 -30" fill="none" stroke="url(#cll)" stroke-width="6" stroke-linecap="round"/>
+<circle cx="1540" cy="770" r="34" fill="#FFE9C9" filter="url(#clb2)"/>
+<circle cx="1540" cy="770" r="14" fill="#FFE9C9"/>
+<circle cx="1540" cy="770" r="14" fill="none" stroke="#FFE9C9" stroke-width="3" opacity="0"><animate attributeName="r" values="14;70" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.8;0" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle>
+</svg>
+<p class="mono rise" style="--i:4; position:absolute; left:1584px; top:790px; width:208px; color:#FFE9C9">you are here</p>
+<div class="stack">
+<p class="eyebrow rise" style="--i:0">15 / WHERE WE STAND</p>
+<div>
+<p class="statement rise" style="--i:1; width:1150px">We are standing on the bend of the curve.</p>
+<p class="lede rise" style="--i:3; margin-top:40px; width:1000px">The people alive now decide how the steep part goes.</p>
+</div>
+</div>
+<aside>End where the deck began, on the same curve, with the audience placed on it. Leave the last line on screen and stop talking.</aside>
+</section>
+</div>
+<div id="bar"></div><div id="n"></div><div id="hint">← → or click · F for fullscreen</div>
+<script>
+const S=[...document.querySelectorAll('section')],H=S.map(s=>s.innerHTML),stage=document.getElementById('stage');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+k+') translate(-50%,-50%)';}
+function show(n,end){i=Math.max(0,Math.min(S.length-1,n));S.forEach(s=>s.classList.remove('on'));const s=S[i];s.innerHTML=H[i];
+ if(end)s.querySelectorAll('.fragment').forEach(f=>f.classList.add('visible'));s.classList.add('on');
+ document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';document.getElementById('n').textContent=(i+1)+' / '+S.length;
+ history.replaceState(null,'','#'+(i+1));}
+function next(){const f=S[i].querySelector('.fragment:not(.visible)');if(f)f.classList.add('visible');else if(i<S.length-1)show(i+1);}
+function prev(){const f=[...S[i].querySelectorAll('.fragment.visible')].pop();if(f)f.classList.remove('visible');else if(i>0)show(i-1,true);}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{const k=e.key;if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();next();}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev();}
+ else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}});
+addEventListener('click',e=>{e.clientX<innerWidth*.3?prev():next();});
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>40){d<0?next():prev();e.preventDefault();}},{passive:false});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+setTimeout(()=>document.getElementById('hint').style.opacity=0,5000);
+</script>
+</body></html>
